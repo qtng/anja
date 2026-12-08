@@ -1,0 +1,55 @@
+---
+import V2 from '../../layouts/V2.astro';
+import { bild } from '../../lib/util';
+const portrait = 'https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/0ea86107-0af4-4745-85fe-18052d89c896/Anja+Weing%C3%A4rtner%2C+Malerei+und+Raum%2C+Berlin.jpg';
+const atelier = 'https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/0fc4faa1-dee0-4c42-9aa6-162bf81383b5/Malerei+Anja+Weing%C3%A4rtner.jpg';
+---
+<V2 titel="Über mich">
+  <section class="wrap oben">
+    <div>
+      <p class="hand">Hallo, ich bin Anja.</p>
+      <h1>Ein Moment öffnet <em>Welten</em>.</h1>
+      <p class="lead">Meine Malerei beginnt dort, wo Kontrolle aufhört. In der Geste, im Impuls, im ersten Zug über die Fläche.</p>
+    </div>
+    <img class="portrait" src={bild(portrait, 750)} alt="Anja Weingärtner im Atelier" />
+  </section>
+
+  <section class="wrap spalten">
+    <div class="prosa">
+      <h2><span class="strich">Momente</span></h2>
+      <p>Diese Qualität des Anfangs interessiert mich: das Offene, noch Unentschiedene. Ein kurzes Heraustreten aus dem Gewohnten. Raum für das, was noch keinen Namen hat.</p>
+      <h2><span class="strich" style="--c: var(--mint)">Welten</span></h2>
+      <p>Was das Bild zeigt, ist nie ganz festgelegt – es bleibt offen für eigene Lesarten, für unerwartete Verbindungen, für Brücken zwischen Welten, die man vorher nicht zusammengedacht hätte.</p>
+      <h2><span class="strich" style="--c: var(--sonne)">Verbindungen</span></h2>
+      <p>In meinen Arbeiten sprechen künstliche und natürliche Formen miteinander – Risse, Strukturen, Farben, Alltagsfragmente. Nicht als Symbol, sondern als direkte Erfahrung.</p>
+    </div>
+    <aside>
+      <p class="randnotiz hand">„Der Komplexität des Lebens die sonnige Stirn bieten.“</p>
+      <img class="atelier" src={bild(atelier, 750)} alt="Abstrakte Malerei von Anja Weingärtner" loading="lazy" />
+    </aside>
+  </section>
+
+  <section class="leicht">
+    <div class="wrap prosa-breit">
+      <h2>Die Erkundung der Leichtigkeit</h2>
+      <p>Leichtigkeit bedeutet für mich nicht Oberflächlichkeit. Sie ist das Ergebnis von Loslassen – von der Bereitschaft, sich überraschen zu lassen, dem Unerwarteten Raum zu geben und das Unfertige als Möglichkeit zu sehen.</p>
+      <p>Anfang und Ende eines Bildes sind gleichberechtigt: Beide tragen das Werk, beide sind sichtbar, beide dürfen bleiben.</p>
+      <p class="gross">Meine Arbeit ist ein Denken mit den Händen – philosophisch, körperlich, offen.</p>
+    </div>
+  </section>
+</V2>
+<style>
+  .oben { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center; }
+  .oben h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); }
+  .oben em { color: var(--kobalt); }
+  .lead { font-size: 1.3rem; max-width: 32rem; }
+  .portrait { transform: rotate(2deg); border: .7rem solid #fffdf8; box-shadow: 0 16px 34px -12px rgb(60 40 20 / .4); }
+  .spalten { display: grid; grid-template-columns: 1.4fr 1fr; gap: 4rem; }
+  .spalten h2 { font-size: 2.4rem; margin-top: 2rem; }
+  .randnotiz { font-size: 2.3rem; color: var(--pink); transform: rotate(-3deg); margin: 3rem 0 2rem; }
+  .atelier { transform: rotate(-1.5deg); border: .6rem solid #fffdf8; box-shadow: 0 16px 34px -12px rgb(60 40 20 / .4); }
+  .leicht { background: var(--kobalt); color: #fff; }
+  .prosa-breit { max-width: 50rem; font-size: 1.15rem; }
+  .gross { font-family: var(--display); font-style: italic; font-size: 2rem; line-height: 1.2; margin-top: 2rem; color: var(--sonne); }
+  @media (max-width: 50rem) { .oben, .spalten { grid-template-columns: 1fr; } }
+</style>

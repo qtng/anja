@@ -1,0 +1,88 @@
+/* Variante 2 – „Atelierwand“: Farben aus den Bildern, Collage, Handschrift. */
+:root {
+  --papier: #f4ecdf;
+  --papier-2: #ebe0cf;
+  --tinte: #1f1a17;
+  --grau: #6f655b;
+  --koralle: #ee6a4c;
+  --pink: #e23a74;
+  --kobalt: #2b55c9;
+  --mint: #9fd2c4;
+  --sonne: #f4b63f;
+  --linie: #d8cbb6;
+  --display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --hand: 'Caveat', 'Segoe Print', cursive;
+  --text: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+  --breite: 78rem;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--tinte); font: 1.05rem/1.65 var(--text);
+  background:
+    radial-gradient(circle at 12% 8%, rgb(238 106 76 / .10), transparent 28rem),
+    radial-gradient(circle at 92% 30%, rgb(43 85 201 / .08), transparent 30rem),
+    var(--papier);
+}
+/* leichte Papierstruktur */
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .35; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.3 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .22em; text-decoration-color: var(--koralle); }
+a:hover { color: var(--pink); }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.02; margin: 0 0 .4em; font-variation-settings: 'SOFT' 100, 'WONK' 1; letter-spacing: -.01em; }
+h1 { font-size: clamp(3rem, 9vw, 7.5rem); }
+h2 { font-size: clamp(2.2rem, 5vw, 4rem); }
+h3 { font-size: 1.6rem; }
+.wrap { max-width: var(--breite); margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+section { padding: 5rem 0; }
+.hand { font-family: var(--hand); font-weight: 600; font-size: 1.7rem; line-height: 1.1; color: var(--koralle); }
+.klein { font-size: .88rem; color: var(--grau); }
+.prosa { max-width: 38rem; }
+.prosa p { margin: 0 0 1.1em; }
+
+/* Pinselstrich-Markierung hinter Wörtern */
+.strich { position: relative; white-space: nowrap; z-index: 0; }
+.strich::after {
+  content: ''; position: absolute; z-index: -1; left: -.12em; right: -.15em; bottom: .08em; height: .42em;
+  background: var(--c, var(--koralle)); opacity: .85; border-radius: 40% 60% 55% 45% / 60% 40% 60% 40%;
+  transform: rotate(-1.5deg);
+}
+
+/* Klebestreifen */
+.tape { position: relative; }
+.tape::before {
+  content: ''; position: absolute; z-index: 2; top: -14px; left: 50%; width: 92px; height: 28px;
+  transform: translateX(-50%) rotate(var(--tr, -4deg));
+  background: rgb(250 240 210 / .72); box-shadow: 0 1px 2px rgb(0 0 0 / .08);
+  clip-path: polygon(3% 0, 97% 4%, 100% 50%, 97% 100%, 2% 96%, 0 50%);
+}
+
+.knopf {
+  display: inline-block; font-family: var(--hand); font-size: 1.6rem; font-weight: 600; line-height: 1;
+  padding: .45em .9em .5em; text-decoration: none; color: var(--tinte);
+  background: var(--sonne); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  transform: rotate(-1.5deg); transition: transform .2s;
+}
+.knopf:hover { transform: rotate(1deg) scale(1.04); color: var(--tinte); }
+.knopf.pink { background: var(--pink); color: #fff; }
+.knopf.kobalt { background: var(--kobalt); color: #fff; }
+.knopf.linie { background: transparent; border: 2px solid var(--tinte); }
+
+/* Typ-Punkte */
+.typ { display: inline-flex; align-items: center; gap: .4em; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--grau); }
+.typ::before { content: ''; width: .75em; height: .75em; border-radius: 50%; background: var(--c); }
+.typ-einzel, .typ-duo { --c: var(--pink); }
+.typ-gruppe { --c: var(--kobalt); }
+.typ-messe { --c: var(--sonne); }
+.typ-offene-ateliers { --c: var(--mint); }
+.typ-projekt { --c: var(--koralle); }
+
+:focus-visible { outline: 3px solid var(--kobalt); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print { .kopf, .fuss, body::before { display: none !important; } body { background: #fff; } }
+@media (max-width: 45rem) {
+  section { padding: 3rem 0; }
+  h1 { font-size: clamp(2.6rem, 12vw, 4rem); }
+}

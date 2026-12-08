@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import V2 from '../../layouts/V2.astro';
+import Werk from '../../components/v2/Werk.astro';
+const werke = await getCollection('werke');
+const serien = [...new Set(werke.map((w) => w.data.serie ?? 'Einzelstücke'))];
+const farben = ['var(--koralle)', 'var(--mint)', 'var(--sonne)', 'var(--pink)'];
+---
+<V2 titel="Werke">
+  <section class="wrap">
+    <p class="hand">Das Unfertige und Rissige.</p>
+    <h1>Werke</h1>
+    {serien.map((s, i) => (
+      <div class="serie">
+        <h2><span class="strich" style={`--c:${farben[i % farben.length]}`}>{s}</span></h2>
+        <div class="raster">
+          {werke.filter((w) => (w.data.serie ?? 'Einzelstücke') === s).map((w, j) => <Werk w={w} i={i + j} />)}
+        </div>
+      </div>
+    ))}
+  </section>
+</V2>
+<style>
+  .serie { margin-top: 4.5rem; }
+  .serie h2 { margin-bottom: 2.5rem; }
+  .raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 3.5rem 3rem; }
+</style>

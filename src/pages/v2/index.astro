@@ -1,0 +1,122 @@
+---
+import { getCollection } from 'astro:content';
+import V2 from '../../layouts/V2.astro';
+import Werk from '../../components/v2/Werk.astro';
+import { url, bild, zeitraum, istVorbei, nachDatumAbsteigend, artLabel } from '../../lib/util';
+
+const werke = await getCollection('werke');
+const collage = ['sprung', 'anlauf', 'mittendrin'].map((id) => werke.find((w) => w.id === id)!);
+const auswahl = werke.filter((w) => !['sprung', 'anlauf', 'mittendrin'].includes(w.id)).slice(0, 3);
+const alle = (await getCollection('ausstellungen')).sort(nachDatumAbsteigend);
+const demnaechst = alle.filter((a) => !istVorbei(a.data)).reverse();
+const highlights = alle.filter((a) => ['einzel', 'duo', 'projekt'].includes(a.data.art)).slice(0, 3);
+const portrait = 'https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/0ea86107-0af4-4745-85fe-18052d89c896/Anja+Weing%C3%A4rtner%2C+Malerei+und+Raum%2C+Berlin.jpg';
+---
+<V2>
+  <section class="hero">
+    <div class="wrap hero-innen">
+      <div class="hero-text">
+        <p class="hand">Malerei · Collage · Raum — Berlin</p>
+        <h1>Aus dem <span class="strich">Nichts</span> neue <em>Welten</em>.</h1>
+        <p class="lead">Farben, Strukturen, Risse, Alltagsfragmente – im Gespräch miteinander. Nix muss, alles darf.</p>
+        <p class="knoepfe"><a class="knopf" href={url('v2/werke')}>Werke ansehen</a> <a class="knopf linie" href={url('v2/shop')}>Kleine Originale kaufen</a></p>
+      </div>
+      <div class="collage" aria-label="Drei Arbeiten aus der Serie „Herz im Kopf“">
+        {collage.map((w, i) => (
+          <a href={url(`v2/werke#${w.id}`)} class={`c c${i} tape`} style={`--tr:${[-8, 5, -3][i]}deg`}>
+            <img src={bild(w.data.bild, 750)} alt={`${w.data.titel}, ${w.data.technik}, ${w.data.masse}`} />
+          </a>
+        ))}
+        <span class="notiz hand">Serie<br />„Herz im Kopf“ ↘</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifest">
+    <div class="wrap drei">
+      <div><span class="nr hand">01</span><h3>Momente</h3><p>Meine Malerei beginnt im Impuls — im ersten Zug, bevor der Verstand eingreift.</p></div>
+      <div><span class="nr hand" style="--f: var(--kobalt)">02</span><h3>Welten</h3><p>Abstraktion ist für mich keine Sprache der Abwesenheit, sondern der Möglichkeit.</p></div>
+      <div><span class="nr hand" style="--f: var(--pink)">03</span><h3>Verbindungen</h3><p>Was entsteht, entsteht aus dem Gespräch. Zwischen Materialien. Zwischen innen und außen.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kopfzeile"><h2>Von der <span class="strich" style="--c: var(--mint)">Atelierwand</span></h2><a class="hand" href={url('v2/werke')}>alle Werke →</a></div>
+      <div class="raster">{auswahl.map((w, i) => <Werk w={w} i={i} />)}</div>
+    </div>
+  </section>
+
+  <section class="ausst">
+    <div class="wrap">
+      <div class="kopfzeile"><h2>Unterwegs</h2><a class="hand" href={url('v2/ausstellungen')}>alle Ausstellungen →</a></div>
+      {demnaechst.length > 0
+        ? <ul class="demn">{demnaechst.map((a) => <li><span class={`typ typ-${a.data.art}`}>{artLabel[a.data.art]}</span> <strong>{a.data.titel}</strong> · {zeitraum(a.data.von, a.data.bis)} · {a.data.ort ?? a.data.stadt}</li>)}</ul>
+        : <p class="leer"><span class="hand">Gerade nichts angekündigt –</span> aber das Atelier ist offen. Schreib mir, wenn Du vorbeikommen magst.</p>}
+      <div class="highlights">
+        {highlights.map((a) => (
+          <a class="hl" href={url(`v2/ausstellungen#${a.id}`)}>
+            {a.data.bild && <img src={bild(a.data.bild, 750)} alt="" loading="lazy" />}
+            <span class={`typ typ-${a.data.art}`}>{artLabel[a.data.art]} · {a.data.von.getUTCFullYear()}</span>
+            <span class="hl-titel">{a.data.titel}</span>
+            <span class="klein">{[a.data.ort, a.data.stadt].filter(Boolean).join(', ')}{a.data.mit?.length ? ` · mit ${a.data.mit.join(', ')}` : ''}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="zitat">
+    <div class="wrap zitat-innen">
+      <img src={bild(portrait, 750)} alt="Anja Weingärtner vor einem ihrer Bilder im Atelier" class="portrait" />
+      <blockquote>
+        <p>Farben haben eine stille Kraft. Strukturen erzählen. Alltagsfragmente tragen mehr in sich, als sie zeigen.</p>
+        <a class="hand" href={url('v2/about')}>— mehr über mich</a>
+      </blockquote>
+    </div>
+  </section>
+</V2>
+<style>
+  .hero { padding-top: 2rem; }
+  @media (max-width: 52rem) { .hero { padding-top: .5rem; } .collage { order: -1; margin: 1rem auto 2.5rem !important; } }
+  .hero-innen { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem; align-items: center; }
+  .hero h1 em { font-style: italic; color: var(--kobalt); }
+  .lead { font-size: 1.25rem; max-width: 30rem; }
+  .knoepfe { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+  .collage { position: relative; aspect-ratio: 1 / 1.05; }
+  .c { position: absolute; display: block; background: #fffdf8; padding: .55rem; box-shadow: 0 16px 34px -12px rgb(60 40 20 / .4); transition: transform .35s; }
+  .c:hover { z-index: 5; transform: rotate(0) scale(1.03) !important; }
+  .c img { aspect-ratio: 5/6; object-fit: cover; }
+  .c0 { width: 58%; left: 0; top: 4%; transform: rotate(-4deg); z-index: 2; }
+  .c1 { width: 48%; right: 0; top: 0; transform: rotate(5deg); z-index: 1; }
+  .c2 { width: 46%; right: 6%; bottom: 0; transform: rotate(-1.5deg); z-index: 3; }
+  .notiz { position: absolute; left: 6%; bottom: 4%; transform: rotate(-6deg); color: var(--pink); }
+  @media (max-width: 52rem) { .hero-innen { grid-template-columns: 1fr; } .collage { max-width: 32rem; margin: 2rem auto 0; width: 100%; } }
+
+  .manifest { background: var(--tinte); color: var(--papier); position: relative; }
+  .drei { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .nr { font-size: 3.5rem; color: var(--f, var(--koralle)); display: block; }
+  .manifest h3 { font-size: 2rem; }
+  @media (max-width: 45rem) { .drei { grid-template-columns: 1fr; } }
+
+  .kopfzeile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
+  .kopfzeile a.hand { text-decoration: none; }
+  .raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 3.5rem 3rem; }
+
+  .ausst { background: var(--papier-2); }
+  .leer { font-size: 1.15rem; margin-bottom: 2.5rem; }
+  .demn { list-style: none; padding: 0; margin: 0 0 2.5rem; }
+  .highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .hl { display: flex; flex-direction: column; gap: .4rem; text-decoration: none; }
+  .hl img { aspect-ratio: 4/3; object-fit: cover; width: 100%; margin-bottom: .5rem; filter: saturate(1.05); }
+  .hl-titel { font-family: var(--display); font-size: 1.5rem; line-height: 1.1; }
+  .hl:hover .hl-titel { color: var(--pink); }
+  @media (max-width: 50rem) { .highlights { grid-template-columns: 1fr; } }
+
+  .zitat-innen { display: grid; grid-template-columns: 22rem 1fr; gap: 4rem; align-items: center; }
+  .portrait { transform: rotate(-2deg); border: .6rem solid #fffdf8; box-shadow: 0 16px 34px -12px rgb(60 40 20 / .4); }
+  blockquote { margin: 0; }
+  blockquote p { font-family: var(--display); font-style: italic; font-size: clamp(1.8rem, 3.4vw, 2.8rem); line-height: 1.2; margin: 0 0 1rem; }
+  blockquote a { text-decoration: none; }
+  @media (max-width: 50rem) { .zitat-innen { grid-template-columns: 1fr; } .portrait { max-width: 18rem; } }
+</style>

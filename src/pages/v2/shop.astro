@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import V2 from '../../layouts/V2.astro';
+import Werk from '../../components/v2/Werk.astro';
+import { url } from '../../lib/util';
+const werke = (await getCollection('werke')).filter((w) => w.data.shop);
+---
+<V2 titel="Shop" beschreibung="Kleine Originale von Anja Weingärtner kaufen.">
+  <section class="wrap">
+    <p class="hand">Jedes ein Unikat.</p>
+    <h1>Kleine <span class="strich" style="--c: var(--sonne)">Originale</span></h1>
+    <p class="prosa intro">Kleinere Arbeiten direkt aus dem Atelier – signiert, versichert verschickt oder zum Abholen in Pankow. Fragen? Schreib mir einfach.</p>
+    <div class="raster">{werke.map((w, i) => <Werk w={w} i={i} shop />)}</div>
+    <p class="klein unten">Entwurf: Preise und Bezahl-Links folgen. <a href={url('impressum')}>Impressum</a> · AGB und Widerruf folgen.</p>
+  </section>
+</V2>
+<style>
+  .intro { font-size: 1.15rem; margin-bottom: 4rem; }
+  .raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 3.5rem 3rem; }
+  .unten { margin-top: 4rem; }
+</style>

@@ -1,0 +1,103 @@
+---
+import { getCollection } from 'astro:content';
+import V2 from '../../layouts/V2.astro';
+import { url, bild, bildSrcset, zeitraum, istVorbei, nachDatumAbsteigend, artLabel } from '../../lib/util';
+
+const alle = (await getCollection('ausstellungen')).sort(nachDatumAbsteigend);
+const demnaechst = alle.filter((a) => !istVorbei(a.data)).reverse();
+const vergangen = alle.filter((a) => istVorbei(a.data));
+const istHighlight = (art: string) => ['einzel', 'duo', 'projekt'].includes(art);
+const highlights = vergangen.filter((a) => istHighlight(a.data.art));
+const jahre = [...new Set(vergangen.map((a) => a.data.von.getUTCFullYear()))];
+const arten = ['einzel', 'gruppe', 'messe', 'offene-ateliers', 'projekt'] as const;
+---
+<V2 titel="Ausstellungen" beschreibung="Ausstellungen von Anja Weingärtner – Highlights und alle Stationen.">
+  <section class="wrap kopf">
+    <p class="hand">Wo wir uns gesehen haben – oder sehen werden</p>
+    <h1>Aus&shy;stellungen</h1>
+  </section>
+
+  <section class="wrap demn-wrap">
+    <h2 class="klein-h">Demnächst</h2>
+    {demnaechst.length
+      ? demnaechst.map((a) => <p class="demn"><strong>{a.data.titel}</strong> · {zeitraum(a.data.von, a.data.bis)} · {a.data.ort}</p>)
+      : <p class="zettel tape">Gerade ist nichts angekündigt.<br /><span class="hand">Neue Termine landen hier automatisch.</span></p>}
+  </section>
+
+  <section class="wrap">
+    <h2>Highlights</h2>
+    <div class="hl-liste">
+      {highlights.map((a, i) => (
+        <article class={`hl ${i % 2 ? 'rechts' : ''}`} id={a.id}>
+          {a.data.bild && (
+            <div class="hl-bild tape" style={`--tr:${i % 2 ? 5 : -5}deg; --r:${i % 2 ? 1.5 : -1.5}deg`}>
+              <img src={bild(a.data.bild, 1000)} srcset={bildSrcset(a.data.bild)} sizes="(min-width: 60rem) 34rem, 90vw" alt={`${a.data.titel} – Ausstellungsansicht`} loading="lazy" />
+            </div>
+          )}
+          <div>
+            <span class={`typ typ-${a.data.art}`}>{artLabel[a.data.art]}</span>
+            <h3>{a.data.titel}</h3>
+            <p class="meta">{zeitraum(a.data.von, a.data.bis)} · {[a.data.ort, a.data.adresse ?? a.data.stadt].filter(Boolean).join(', ')}</p>
+            {a.data.mit?.length ? <p class="hand mit">mit {a.data.mit.join(' & ')}</p> : null}
+            {a.data.text && <p>{a.data.text}</p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="alle">
+    <div class="wrap">
+      <h2>Alle Stationen</h2>
+      <p class="legende">{arten.map((t) => <span class={`typ typ-${t}`}>{t === 'einzel' ? 'Einzel / Duo' : artLabel[t]}</span>)}</p>
+      {jahre.map((j) => (
+        <div class="jahr-block">
+          <span class="jahr" aria-hidden="true">{j}</span>
+          <h3 class="sr">{j}</h3>
+          <ol>
+            {vergangen.filter((a) => a.data.von.getUTCFullYear() === j).map((a) => (
+              <li id={istHighlight(a.data.art) ? undefined : a.id}>
+                <span class={`typ typ-${a.data.art}`}></span>
+                <span class="datum">{zeitraum(a.data.von, a.data.bis)}</span>
+                <span class="was">{istHighlight(a.data.art) ? <a href={`#${a.id}`}>{a.data.titel}</a> : a.data.titel}</span>
+                <span class="wo">{[a.data.ort, a.data.stadt].filter(Boolean).join(', ')}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+      <p><a class="knopf kobalt" href={url('vita')}>Vita als PDF</a></p>
+    </div>
+  </section>
+</V2>
+<style>
+  .kopf { padding-bottom: 1rem; }
+  .klein-h { font-size: 1.6rem; }
+  .demn-wrap { padding-top: 0; }
+  .zettel { display: inline-block; background: #fffdf8; padding: 1.4rem 2rem; transform: rotate(-1.2deg); box-shadow: 0 10px 24px -12px rgb(60 40 20 / .35); font-size: 1.1rem; }
+  .hl-liste { display: flex; flex-direction: column; gap: 5rem; margin-top: 3rem; }
+  .hl { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5rem; align-items: center; }
+  .hl.rechts .hl-bild { order: 2; }
+  .hl-bild { background: #fffdf8; padding: .7rem; transform: rotate(var(--r)); box-shadow: 0 16px 34px -12px rgb(60 40 20 / .4); }
+  .hl-bild img { aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+  .hl h3 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); margin-top: .4rem; }
+  .meta { color: var(--grau); }
+  .mit { color: var(--pink); }
+  @media (max-width: 50rem) { .hl { grid-template-columns: 1fr; gap: 1.5rem; } .hl.rechts .hl-bild { order: 0; } }
+
+  .alle { background: var(--papier-2); margin-top: 4rem; }
+  .legende { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-bottom: 2rem; }
+  .jahr-block { position: relative; display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding: 1.5rem 0; border-top: 2px solid var(--tinte); }
+  .jahr { font-family: var(--display); font-size: 4.5rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--tinte); font-weight: 700; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 1.2rem 9.5rem 1fr 1fr; gap: .8rem; padding: .55rem 0; border-bottom: 1px dashed var(--linie); align-items: baseline; }
+  .datum { color: var(--grau); font-variant-numeric: tabular-nums; font-size: .92rem; }
+  .was { font-weight: 500; }
+  .wo { color: var(--grau); font-size: .92rem; }
+  @media (max-width: 50rem) {
+    .jahr-block { grid-template-columns: 1fr; }
+    li { grid-template-columns: 1.2rem 1fr; }
+    .datum, .wo { grid-column: 2; }
+  }
+</style>

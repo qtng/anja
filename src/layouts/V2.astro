@@ -1,0 +1,79 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource/caveat/600.css';
+import '../styles/v2.css';
+import { url, INSTAGRAM_URL, KONTAKT_URL } from '../lib/util';
+
+interface Props { titel?: string; beschreibung?: string }
+const { titel, beschreibung = 'Anja Weingärtner – abstrakte Malerei und Collage, Berlin.' } = Astro.props;
+const entwurf = (process.env.ENTWURF ?? 'true') !== 'false';
+const nav = [
+  { href: 'v2/werke', text: 'Werke' },
+  { href: 'v2/shop', text: 'Shop' },
+  { href: 'v2/ausstellungen', text: 'Ausstellungen' },
+  { href: 'v2/about', text: 'Über mich' },
+];
+const pfad = Astro.url.pathname.replace(/\/$/, '');
+const alt = pfad.replace('/v2', '') || url();
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titel ? `${titel} – Anja Weingärtner` : 'Anja Weingärtner – Malerei und Raum'}</title>
+    <meta name="description" content={beschreibung} />
+    {entwurf && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    {entwurf && (
+      <div class="entwurf">Entwurf · <strong>Variante 2</strong> · <a href={alt}>zu Variante 1 wechseln</a></div>
+    )}
+    <header class="kopf">
+      <div class="wrap kopf-innen">
+        <a class="marke" href={url('v2')}>Anja <span>Weingärtner</span></a>
+        <nav aria-label="Hauptnavigation">
+          {nav.map((n) => (
+            <a href={url(n.href)} aria-current={pfad.endsWith(n.href) ? 'page' : undefined}>{n.text}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="fuss">
+      <div class="wrap fuss-innen">
+        <div>
+          <p class="hand">Komm vorbei!</p>
+          <p>Atelierhaus Prenzlauer Promenade 149–152<br />Eingang C, Raum 273 · 13189 Berlin</p>
+        </div>
+        <div class="links">
+          <a href={KONTAKT_URL}>Kontakt</a>
+          <a href={INSTAGRAM_URL}>Instagram</a>
+          <a href={url('vita')}>Vita</a>
+          <a href={url('impressum')}>Impressum</a>
+          <a href={url('datenschutz')}>Datenschutz</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+<style>
+  .entwurf { background: var(--tinte); color: var(--papier); text-align: center; font-size: .78rem; padding: .4rem 1rem; }
+  .entwurf a { color: var(--sonne); }
+  .kopf-innen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-top: 1.4rem; padding-bottom: 1.4rem; }
+  .marke { font-family: var(--display); font-size: 1.7rem; text-decoration: none; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
+  .marke span { font-style: italic; color: var(--koralle); }
+  nav { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; }
+  nav a { text-decoration: none; font-weight: 500; }
+  nav a[aria-current='page'] { text-decoration: underline wavy var(--pink); text-underline-offset: .35em; }
+  .fuss { background: var(--tinte); color: var(--papier); margin-top: 3rem; padding: 3.5rem 0; position: relative; }
+  .fuss::before { content: ''; position: absolute; left: 0; right: 0; top: -18px; height: 20px; background: var(--tinte);
+    clip-path: polygon(0 60%, 4% 20%, 9% 70%, 15% 30%, 22% 80%, 28% 35%, 35% 65%, 41% 15%, 48% 70%, 55% 30%, 61% 75%, 68% 25%, 75% 65%, 82% 20%, 88% 70%, 94% 30%, 100% 60%, 100% 100%, 0 100%); }
+  .fuss-innen { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; }
+  .fuss p { margin: 0 0 .4rem; }
+  .fuss .hand { color: var(--sonne); font-size: 2.2rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: end; }
+  .links a { color: var(--papier); }
+</style>
