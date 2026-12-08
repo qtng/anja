@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import Basis from '../layouts/Basis.astro';
+import WerkKarte from '../components/WerkKarte.astro';
+import { url, bild, zeitraum, istVorbei, nachDatumAbsteigend } from '../lib/util';
+
+const werke = (await getCollection('werke')).filter((w) => w.data.serie === 'Herz im Kopf').slice(0, 3);
+const alle = (await getCollection('ausstellungen')).sort(nachDatumAbsteigend);
+const demnaechst = alle.filter((a) => !istVorbei(a.data)).reverse();
+const zuletzt = alle.filter((a) => istVorbei(a.data)).slice(0, 3);
+const hero = 'https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/0ea86107-0af4-4745-85fe-18052d89c896/Anja+Weing%C3%A4rtner%2C+Malerei+und+Raum%2C+Berlin.jpg';
+---
+<Basis>
+  <section class="hero">
+    <div class="wrap hero-innen">
+      <div>
+        <p class="label">Malerei und Raum · Berlin</p>
+        <h1>Aus dem Nichts neue Welten</h1>
+        <p class="prosa">Räume für Begegnung und Verbindung. In meinen abstrakten Arbeiten entstehen Verbindungen aus Farbe, Struktur und Bewegung – Raum für das Momentane, das Unfertige und das Überraschende.</p>
+        <p><a class="knopf voll" href={url('werke')}>Werke entdecken</a> <a class="knopf" href={url('shop')}>Zum Shop</a></p>
+      </div>
+      <img src={bild(hero, 1000)} alt="Anja Weingärtner im Atelier, Berlin" />
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="label">Serie „Herz im Kopf“</p>
+    <h2>Aktuelle Arbeiten</h2>
+    <div class="raster">{werke.map((w) => <WerkKarte w={w} />)}</div>
+  </section>
+
+  <section class="wrap">
+    <h2>Ausstellungen</h2>
+    {demnaechst.length > 0
+      ? <><p class="label">Demnächst</p><ul class="termine">{demnaechst.map((a) => (
+          <li><a href={url(`ausstellungen#${a.id}`)}><span>{zeitraum(a.data.von, a.data.bis)}</span> {a.data.titel}, {a.data.ort ?? a.data.stadt}</a></li>))}</ul></>
+      : <p>Gerade sind keine neuen Termine geplant – über den Newsletter erfährst Du als Erste*r davon.</p>}
+    <p class="label">Zuletzt</p>
+    <ul class="termine">{zuletzt.map((a) => (
+      <li><a href={url(`ausstellungen#${a.id}`)}><span>{zeitraum(a.data.von, a.data.bis)}</span> {a.data.titel}, {a.data.ort ?? a.data.stadt}</a></li>))}</ul>
+    <p><a href={url('ausstellungen')}>Alle Ausstellungen →</a></p>
+  </section>
+
+  <section class="wrap zitat">
+    <blockquote>
+      <p>Farben haben eine stille Kraft. Strukturen erzählen. Alltagsfragmente tragen mehr in sich, als sie zeigen.</p>
+      <footer class="klein">— Anja Weingärtner</footer>
+    </blockquote>
+  </section>
+</Basis>
+<style>
+  .hero-innen { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
+  .hero img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  @media (max-width: 50rem) { .hero-innen { grid-template-columns: 1fr; } }
+  .termine { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+  .termine li { border-top: 1px solid var(--linie); }
+  .termine a { display: block; padding: .7rem 0; text-decoration: none; }
+  .termine span { display: inline-block; min-width: 11rem; color: var(--grau); }
+  .zitat blockquote { margin: 0 auto; max-width: 46rem; text-align: center; font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.35; }
+</style>

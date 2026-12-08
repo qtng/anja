@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { bild, bildSrcset, verkaufLabel, KONTAKT_URL } from '../lib/util';
+interface Props { w: CollectionEntry<'werke'>; shop?: boolean }
+const { w, shop = false } = Astro.props;
+const d = w.data;
+const details = [d.technik, d.masse, d.jahr].filter(Boolean).join(', ');
+const preis = d.preis ? new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(d.preis) : 'Preis auf Anfrage';
+const anfrage = `${KONTAKT_URL}`;
+---
+<figure class="werk" id={w.id}>
+  <img src={bild(d.bild, 750)} srcset={bildSrcset(d.bild)} sizes="(min-width: 60rem) 22rem, 100vw"
+       alt={`${d.titel}${details ? ', ' + details : ''} – Werk von Anja Weingärtner`} loading="lazy" decoding="async" />
+  <figcaption>
+    <strong>{d.titel}</strong>
+    {details && <span class="klein">{details}</span>}
+    {d.serie && <span class="klein">Serie „{d.serie}“</span>}
+    {shop && (
+      <span class="kauf">
+        <span>{d.verkauf === 'verfuegbar' ? preis : verkaufLabel[d.verkauf]}</span>
+        {d.verkauf === 'verfuegbar' && (d.zahlungslink
+          ? <a class="knopf voll" href={d.zahlungslink}>Kaufen</a>
+          : <a class="knopf" href={anfrage}>Anfragen</a>)}
+      </span>
+    )}
+    {!shop && d.verkauf !== 'verfuegbar' && <span class="klein">{verkaufLabel[d.verkauf]}</span>}
+  </figcaption>
+</figure>
+<style>
+  .werk { margin: 0; }
+  .werk img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; background: var(--linie); }
+  figcaption { display: flex; flex-direction: column; gap: .15rem; padding-top: .75rem; }
+  .kauf { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .6rem; }
+</style>

@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import { url, INSTAGRAM_URL, KONTAKT_URL } from '../lib/util';
+
+interface Props { titel?: string; beschreibung?: string }
+const { titel, beschreibung = 'Anja Weingärtner – abstrakte Malerei und Collage, Berlin.' } = Astro.props;
+const seitentitel = titel ? `${titel} – Anja Weingärtner` : 'Anja Weingärtner – Malerei und Raum';
+
+// Solange die Seite ein Testentwurf ist, soll Google sie nicht aufnehmen.
+const entwurf = (process.env.ENTWURF ?? 'true') !== 'false';
+
+const navigation = [
+  { href: 'werke', text: 'Werke' },
+  { href: 'shop', text: 'Shop' },
+  { href: 'ausstellungen', text: 'Ausstellungen' },
+  { href: 'vita', text: 'Vita' },
+  { href: 'about', text: 'About' },
+];
+const aktuell = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '').split('/')[1] ?? '';
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seitentitel}</title>
+    <meta name="description" content={beschreibung} />
+    {entwurf && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    {entwurf && (
+      <div class="entwurf nicht-drucken">Entwurf · Testversion – Inhalte und Bilder übernommen von anja-weingaertner.de</div>
+    )}
+    <header class="kopf">
+      <div class="wrap kopf-innen">
+        <a class="marke" href={url()}>Anja Weingärtner</a>
+        <nav aria-label="Hauptnavigation">
+          <ul>
+            {navigation.map((n) => (
+              <li><a href={url(n.href)} aria-current={aktuell === n.href ? 'page' : undefined}>{n.text}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="fuss">
+      <div class="wrap fuss-innen">
+        <div>
+          <strong>Anja Weingärtner</strong><br />
+          Atelier: Prenzlauer Promenade 149–152, Eingang C, Raum 273, 13189 Berlin
+        </div>
+        <ul>
+          <li><a href={KONTAKT_URL}>Kontakt</a></li>
+          <li><a href={INSTAGRAM_URL}>Instagram</a></li>
+          <li><a href={url('impressum')}>Impressum</a></li>
+          <li><a href={url('datenschutz')}>Datenschutz</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .entwurf { background: var(--tinte); color: var(--papier); text-align: center; font-size: .75rem; padding: .35rem 1rem; letter-spacing: .05em; }
+  .kopf { border-bottom: 1px solid var(--linie); position: sticky; top: 0; background: color-mix(in srgb, var(--papier) 92%, transparent); backdrop-filter: blur(6px); z-index: 10; }
+  .kopf-innen { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: baseline; justify-content: space-between; padding-top: 1rem; padding-bottom: 1rem; }
+  .marke { font-family: var(--serif); font-size: 1.4rem; text-decoration: none; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+  nav a { text-decoration: none; font-size: .9rem; letter-spacing: .04em; }
+  nav a[aria-current='page'] { border-bottom: 1px solid currentColor; }
+  .fuss { border-top: 1px solid var(--linie); margin-top: 4rem; padding: 2.5rem 0; font-size: .85rem; color: var(--grau); }
+  .fuss-innen { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; }
+  .fuss ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.25rem; }
+</style>

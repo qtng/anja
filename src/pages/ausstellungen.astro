@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Basis from '../layouts/Basis.astro';
+import AusstellungKarte from '../components/AusstellungKarte.astro';
+import { istVorbei, nachDatumAbsteigend, url } from '../lib/util';
+
+const alle = (await getCollection('ausstellungen')).sort(nachDatumAbsteigend);
+// „Demnächst“/„Vergangen“ wird beim Bauen der Seite berechnet.
+// Ein täglicher automatischer Neubau hält das aktuell.
+const demnaechst = alle.filter((a) => !istVorbei(a.data)).reverse();
+const vergangen = alle.filter((a) => istVorbei(a.data));
+const jahre = [...new Set(vergangen.map((a) => a.data.von.getUTCFullYear()))];
+---
+<Basis titel="Ausstellungen" beschreibung="Aktuelle und vergangene Ausstellungen von Anja Weingärtner.">
+  <section class="wrap">
+    <h1>Ausstellungen</h1>
+    <p class="prosa">Welche Ausstellungen erwarten Dich demnächst – und wo haben wir uns vielleicht verpasst? Eine kompakte Übersicht aller Stationen findest Du in der <a href={url('vita')}>Vita</a>.</p>
+
+    <h2 id="demnaechst">Demnächst</h2>
+    {demnaechst.length
+      ? demnaechst.map((a) => <AusstellungKarte a={a} />)
+      : <p class="leer">Aktuell sind keine Termine angekündigt. Neue Ausstellungen erscheinen hier automatisch, sobald sie eingetragen sind.</p>}
+
+    <h2 id="vergangen" class="abstand">Vergangen</h2>
+    <nav class="jahre nicht-drucken" aria-label="Nach Jahr springen">
+      {jahre.map((j) => <a href={`#jahr-${j}`}>{j}</a>)}
+    </nav>
+    {jahre.map((j) => (
+      <div>
+        <h3 class="jahr" id={`jahr-${j}`}>{j}</h3>
+        {vergangen.filter((a) => a.data.von.getUTCFullYear() === j).map((a) => <AusstellungKarte a={a} />)}
+      </div>
+    ))}
+  </section>
+</Basis>
+<style>
+  .leer { padding: 1.5rem; border: 1px dashed var(--linie); }
+  .abstand { margin-top: 3rem; }
+  .jahre { display: flex; gap: 1rem; margin-bottom: 1rem; }
+  .jahre a { text-decoration: none; border: 1px solid var(--linie); padding: .2rem .8rem; }
+  .jahr { margin-top: 2.5rem; font-size: 2.4rem; color: var(--grau); }
+</style>

@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import Basis from '../layouts/Basis.astro';
+import { zeitraum, nachDatumAbsteigend } from '../lib/util';
+
+const alle = (await getCollection('ausstellungen')).sort(nachDatumAbsteigend);
+const gruppen = [
+  { titel: 'Einzel- und Zweierausstellungen', arten: ['einzel', 'duo'] },
+  { titel: 'Gruppenausstellungen', arten: ['gruppe'] },
+  { titel: 'Messen', arten: ['messe'] },
+  { titel: 'Projekte und Wandarbeiten', arten: ['projekt'] },
+  { titel: 'Offene Ateliers', arten: ['offene-ateliers'] },
+];
+---
+<Basis titel="Vita" beschreibung="Ausstellungsvita von Anja Weingärtner.">
+  <section class="wrap vita">
+    <h1>Vita</h1>
+    <p class="prosa">Anja Weingärtner arbeitet in Berlin mit abstrakter Malerei, Collage und Arbeiten im Raum. Atelier im Atelierhaus Prenzlauer Promenade, Mitglied der KunstEtagenPankow e. V.</p>
+    <p class="nicht-drucken"><button class="knopf" onclick="window.print()">Als PDF drucken</button></p>
+    {gruppen.map((g) => {
+      const liste = alle.filter((a) => g.arten.includes(a.data.art));
+      return liste.length > 0 && (
+        <>
+          <h2>{g.titel}</h2>
+          <table>
+            <tbody>
+              {liste.map((a) => (
+                <tr>
+                  <td class="j">{a.data.von.getUTCFullYear()}</td>
+                  <td>
+                    <strong>{a.data.titel}</strong>
+                    {a.data.mit?.length && a.data.art === 'duo' ? ` (mit ${a.data.mit.join(', ')})` : ''}
+                    {', '}{[a.data.ort, a.data.stadt].filter(Boolean).join(', ')}
+                    <span class="klein"> · {zeitraum(a.data.von, a.data.bis)}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      );
+    })}
+  </section>
+</Basis>
+<style>
+  .vita h2 { margin-top: 2.5rem; font-size: 1.5rem; }
+  table { border-collapse: collapse; width: 100%; max-width: 52rem; }
+  td { padding: .45rem 0; border-top: 1px solid var(--linie); vertical-align: top; }
+  td.j { width: 4.5rem; color: var(--grau); }
+</style>

@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Basis from '../layouts/Basis.astro';
+import WerkKarte from '../components/WerkKarte.astro';
+const werke = await getCollection('werke');
+const serien = [...new Set(werke.map((w) => w.data.serie ?? 'Einzelarbeiten'))];
+---
+<Basis titel="Werke" beschreibung="Abstrakte Malerei und Collagen von Anja Weingärtner.">
+  <section class="wrap">
+    <h1>Werke</h1>
+    {serien.map((s) => (
+      <>
+        <h2 class="serie">{s === 'Einzelarbeiten' ? s : `Serie „${s}“`}</h2>
+        <div class="raster">
+          {werke.filter((w) => (w.data.serie ?? 'Einzelarbeiten') === s).map((w) => <WerkKarte w={w} />)}
+        </div>
+      </>
+    ))}
+  </section>
+</Basis>
+<style>.serie { margin-top: 2.5rem; }</style>

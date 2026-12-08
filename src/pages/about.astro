@@ -1,0 +1,31 @@
+---
+import Basis from '../layouts/Basis.astro';
+import { bild } from '../lib/util';
+const portrait = 'https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/0fc4faa1-dee0-4c42-9aa6-162bf81383b5/Malerei+Anja+Weing%C3%A4rtner.jpg';
+---
+<Basis titel="About" beschreibung="Über Anja Weingärtner – Malerei und Raum.">
+  <section class="wrap about">
+    <div>
+      <p class="label">Malerei und Raum</p>
+      <h1>Ein Moment öffnet Welten.</h1>
+      <div class="prosa">
+        <h2>Momente</h2>
+        <p>Meine Malerei beginnt im Impuls — im ersten Zug, bevor der Verstand eingreift. Diese Qualität des Anfangs interessiert mich: das Offene, noch Unentschiedene. Ein kurzes Heraustreten aus dem Gewohnten. Raum für das, was noch keinen Namen hat.</p>
+        <h2>Welten</h2>
+        <p>Abstraktion ist für mich keine Sprache der Abwesenheit, sondern der Möglichkeit. Was das Bild zeigt, ist nie ganz festgelegt — es bleibt offen für eigene Lesarten, für unerwartete Verbindungen, für Brücken zwischen Welten, die man vorher nicht zusammengedacht hätte.</p>
+        <h2>Verbindungen</h2>
+        <p>In meinen Arbeiten sprechen künstliche und natürliche Formen miteinander — Risse, Strukturen, Farben, Alltagsfragmente. Nicht als Symbol, sondern als direkte Erfahrung. Was entsteht, entsteht aus dem Gespräch. Zwischen Materialien. Zwischen innen und außen. Zwischen dem was war und dem was noch kommen kann.</p>
+        <h2>Die Erkundung der Leichtigkeit</h2>
+        <p>Leichtigkeit bedeutet für mich nicht Oberflächlichkeit. Sie ist das Ergebnis von Loslassen – von der Bereitschaft, sich überraschen zu lassen, dem Unerwarteten Raum zu geben und das Unfertige als Möglichkeit zu sehen.</p>
+        <p>Ich arbeite prozessorientiert und intuitiv. Anfang und Ende eines Bildes sind gleichberechtigt: Beide tragen das Werk, beide sind sichtbar, beide dürfen bleiben. Meine Arbeit ist ein Denken mit den Händen – philosophisch, körperlich, offen.</p>
+      </div>
+    </div>
+    <img src={bild(portrait, 1000)} alt="Abstrakte Malerei von Anja Weingärtner" />
+  </section>
+</Basis>
+<style>
+  .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: start; }
+  .about img { position: sticky; top: 6rem; }
+  .prosa h2 { font-size: 1.3rem; margin-top: 1.8rem; }
+  @media (max-width: 50rem) { .about { grid-template-columns: 1fr; } .about img { position: static; } }
+</style>

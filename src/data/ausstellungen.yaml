@@ -1,0 +1,335 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  AUSSTELLUNGEN – die einzige Quelle der Wahrheit
+#
+#  Jede Ausstellung steht hier genau EINMAL. Daraus entstehen automatisch:
+#    • die Seite „Ausstellungen“ (aufgeteilt in „Demnächst“ / „Vergangen“ nach Datum)
+#    • die Ausstellungsvita („Vita“, druckbar als PDF)
+#    • die Vorschau auf der Startseite
+#
+#  Felder:
+#    id          eindeutiger Kurzname (nur a–z, 0–9, Bindestrich), wird zur URL
+#    titel       Titel der Ausstellung
+#    von / bis   Datum im Format JJJJ-MM-TT  (bis weglassen bei Ein-Tages-Terminen)
+#    art         einzel | duo | gruppe | messe | offene-ateliers | projekt
+#    ort         Name des Ortes (Galerie, Café, Atelierhaus …)
+#    adresse     Straße, PLZ Ort (optional)
+#    stadt       Stadt
+#    mit         Mitwirkende (optional, Liste)
+#    kurator     Kuratierung (optional)
+#    text        kurze Beschreibung (optional)
+#    bild        Bild-URL (optional)
+#    link        externer Link (optional)
+#    pruefen     offene Fragen an Anja – wird NICHT öffentlich angezeigt,
+#                sondern nur auf der internen Seite /pruefen
+# ─────────────────────────────────────────────────────────────────────────────
+
+- id: werkschau-2026
+  titel: Werkschau 2026 – Offene Ateliers
+  von: 2026-11-21
+  art: offene-ateliers
+  ort: Atelierhaus Prenzlauer Promenade
+  adresse: Prenzlauer Promenade 149–152, 13189 Berlin
+  stadt: Berlin
+  text: >-
+    Werkschau 2026 der KunstEtagenPankow und Offene Ateliers im Atelierhaus
+    Prenzlauer Promenade, 14–19 Uhr. Mein Atelier erreicht Ihr über Eingang C, Raum 273.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1794757462183-LZR6WSU864S0I45P230Z/Werkschau+2026.JPG
+
+- id: club-collega-pankow
+  titel: Club Collega Pankow
+  von: 2026-10-22
+  bis: 2026-11-21
+  art: gruppe
+  ort: Loge E, Atelierhaus Prenzlauer Promenade
+  adresse: Prenzlauer Promenade 149–152, 13189 Berlin
+  stadt: Berlin
+  text: >-
+    Was passiert, wenn tausende Menschen weltweit gleichzeitig beginnen, Collagen zu machen?
+    Club Collega ist eine Initiative des Museums Haus des Papiers in Berlin. Künstler*innen
+    des Atelierhauses Prenzlauer Promenade zeigen eine kleine, feine Ausstellung in der Loge E.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1791628702911-7AN2C0KBLRTOUAIAPNSC/01_Collega+A4_ohne+Anschnitt.jpg
+  link: https://www.clubcollega.eu
+
+- id: foyou-10
+  titel: FOYOU 10
+  von: 2026-09-04
+  bis: 2026-09-19
+  art: gruppe
+  ort: FOYOU Kunstraum, Marienburg
+  stadt: Berlin
+  text: Gruppenausstellung zeitgenössischer Künstler*innen in der Marienburg.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1790851069943-LML25L73QIVUB1K9H72Q/FOYOU+Berlin+Marienburg.jpg
+  pruefen:
+    - Adresse der Marienburg ergänzen?
+
+- id: kunst-mitte-magdeburg-2026
+  titel: KUNST/MITTE Magdeburg
+  von: 2026-08-27
+  bis: 2026-08-30
+  art: messe
+  ort: KUNST/MITTE – 12. Internationale Kunstmesse
+  stadt: Magdeburg
+  mit: [Galerie New&Abstract, Berlin]
+  text: Teilnahme an der 12. Internationalen Kunstmesse in Magdeburg, gemeinsam mit der Berliner Galerie New&Abstract.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1790012327869-ZRPTCQTOIXLV3SMRRSPE/Messe+2026+Anja+Weing%C3%A4rtner.jpeg
+
+- id: bohneville-potsdamer-platz
+  titel: Eröffnung Café Bohneville am Potsdamer Platz
+  von: 2026-08-07
+  bis: 2026-09-30
+  art: gruppe
+  ort: Café Bohneville, Potsdamer Platz
+  stadt: Berlin
+  mit: [Rabentinte, Allan Paul, Marco Wachsmuth]
+  text: >-
+    Gruppenausstellung zur Eröffnung des neuen Café Bohneville mit drei meiner Arbeiten.
+    Gemeinsam mit Marco Wachsmuth habe ich eine der zwei Säulen im Café gestaltet –
+    sie bleibt über die Ausstellung hinaus zu sehen.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1790854385656-AD0WCZ7PDVZEUAX5PLED/Abstrakte+Malerei+A.+Weing%C3%A4rtner+2026+%282%29.jpg
+  pruefen:
+    - Ende 30.9.2026 korrekt? (Auf der alten Seite nur in den Termindaten, nicht im Text.)
+
+- id: hauptsonne-und-zwei-nebensonnen
+  titel: Hauptsonne und zwei Nebensonnen
+  von: 2026-05-08
+  bis: 2026-05-10
+  art: duo
+  ort: WHARE SPACE
+  adresse: Gaudystr. 20, 10437 Berlin
+  stadt: Berlin
+  mit: [Stephanie Krumbholz]
+  text: Aktuelle Arbeiten von Stephanie Krumbholz und Anja Weingärtner.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1774517584015-3A6W6DQIPS939U1IJ4S3/Hauptsonne+und+zwei+Nebensonnen%2C+Vorderseite.jpg
+
+- id: mad-project-new-abstract-2026
+  titel: New Perspectives – MAD Project in der Galerie New&Abstract
+  von: 2026-01-22
+  bis: 2026-02-12
+  art: gruppe
+  ort: Galerie New&Abstract
+  stadt: Berlin
+  kurator: Maja Neuhaus
+  text: Groupshow #15 und „New Perspectives“ in Kooperation mit dem MAD Project Berlin.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1773751332066-TAKWP20Y81DDQE5A9EH5/MAD+Project+und+New%26Abstract.jpeg
+
+- id: salon-de-noel-2025
+  titel: Salon de Noël – SCHENKT KUNST
+  von: 2025-12-11
+  bis: 2025-12-14
+  art: gruppe
+  ort: FOYOU Kunstraum, Marienburg
+  stadt: Berlin
+  text: Kleinere Arbeiten, Gemälde, Drucke, Skizzen, Zeichnungen, Objekte, Bücher und Fotos.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1773825667901-4ZVUWN7K3A3WG8SI1U3A/FOYOU%2C+Schenkt+Kunst.jpeg
+  pruefen:
+    - Auf der alten Seite steht im Text „Salon de Noël 2024“, als Termin aber 11.–14.12.2025. Warst Du bei beiden Ausgaben dabei?
+
+- id: werkschau-2025-art-and-tea
+  titel: Werkschau 2025 – ART & TEA
+  von: 2025-11-29
+  art: offene-ateliers
+  ort: Atelierhaus Prenzlauer Promenade
+  adresse: Prenzlauer Promenade 149–152, 13189 Berlin
+  stadt: Berlin
+  mit: [Claudia Priemer, Lucy Hou, Cha Dao Seeker]
+  text: >-
+    Ein Fest für alle Sinne mit allen Farben und tausend Geschmackserlebnissen.
+    Teexploration by Claudia Priemer, Lucy Hou und Cha Dao Seeker.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1773749060596-UIS7MAOXD6CHUWLAD5YM/Werkschau+2025+ART+%26+TEA.JPG
+
+- id: global-art-gallery-2025
+  titel: GLOBAL ART Gallery – Groupshow
+  von: 2025-11-13
+  bis: 2025-12-31
+  art: gruppe
+  ort: GLOBAL ART Gallery
+  adresse: Hohenzollerndamm 21, 10717 Berlin
+  stadt: Berlin
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1760610830597-U799ASF39PQA1HH32H47/Detail+2+Universe.jpg
+
+- id: hola-utopia-2025
+  titel: HOLA UTOPIA! Streetartfestival
+  von: 2025-08-28
+  bis: 2025-08-31
+  art: projekt
+  ort: Raschplatz
+  stadt: Hannover
+  mit: [Marco Wachsmuth]
+  text: >-
+    Gemeinsam mit dem Berliner Künstler Marco Wachsmuth habe ich im Rahmen des
+    Streetartfestivals HOLA UTOPIA! den Raschplatz im Zentrum Hannovers bemalt –
+    ausgehend von den Strukturen, Farben und Skulpturen des Ortes.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1773748590417-WOTWG9UNJOHYMB6DMXX5/Anja+Weing%C3%A4rtner+und+Marco+Wachsmuth%2C+HOLA+UTOPIA+Streetartfestival+2025.jpg
+
+- id: im-fluss-der-zeit-2025
+  titel: IM FLUSS DER ZEIT
+  von: 2025-07-11
+  bis: 2025-10-30
+  art: gruppe
+  ort: Schloss Schönhausen
+  adresse: Tschaikowskistr. 1, 13156 Berlin
+  stadt: Berlin
+  text: Eine Kunstausstellung der KunstEtagenPankow im Schloss Schönhausen, Pankow.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1774515287180-CIPRQZO0H3J8QDOZ4CWI/Anja+Weing%C3%A4rtner%2C+Schloss+Sch%C3%B6nhausen.jpg
+  pruefen:
+    - Gruppenausstellung der KunstEtagenPankow – stimmt das?
+
+- id: sonntagsclub-2025
+  titel: Welt des Augenblickes
+  von: 2025-07-05
+  bis: 2025-09-30
+  art: duo
+  ort: Sonntagsclub
+  adresse: Greifenhagener Str. 28, 10437 Berlin
+  stadt: Berlin
+  mit: [Kerstin Kaupat]
+  text: >-
+    Abstrakte Malerei von Kerstin Kaupat und Anja Weingärtner. Die Werke laden dazu ein,
+    sich dem bisher Unerfahrenen zu öffnen und mit Sehgewohnheiten zu experimentieren.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1742202518325-Z7RWVM12PEF0ZTFN78NJ/stormy+flowers%2C+40x50cm%2C+Acryl+auf+Leinwand%2C+Anja+Weing%C3%A4rtner%2C+2022.jpg
+  pruefen:
+    - PLZ des Sonntagsclubs prüfen (10437 oder 10439?).
+
+- id: affordable-art-fair-berlin-2025
+  titel: Affordable Art Fair Berlin
+  von: 2025-06-13
+  bis: 2025-06-15
+  art: messe
+  ort: Affordable Art Fair
+  stadt: Berlin
+  mit: [mkw-project]
+  text: Messeteilnahme gemeinsam mit mkw-project.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1773744326854-A78XC0MNSC4Q5MD8I8AI/Affordable+Art+Fair+2025.jpeg
+
+- id: artspring-2025
+  titel: Artspring 2025 – Offene Ateliers
+  von: 2025-05-03
+  bis: 2025-05-04
+  art: offene-ateliers
+  ort: Atelierhaus Prenzlauer Promenade
+  adresse: Prenzlauer Promenade 149–152, 13189 Berlin
+  stadt: Berlin
+  text: Kunstfestival im Bezirk Pankow – viele Künstler*innen öffnen ihre Ateliers.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1741346553357-69JH1E1OC942W7UYJH2F/Artspruing+2025.jpg
+
+- id: new-abstract-groupshow-9
+  titel: New&Abstract Groupshow #9
+  von: 2025-04-24
+  bis: 2025-09-24
+  art: gruppe
+  ort: Galerie New&Abstract
+  stadt: Berlin
+  text: >-
+    Mit der Arbeit „Krone im Weltall“ (40 × 60 cm): Wenn Du Dich ganz lang streckst,
+    reichen Deine Arme bis ins All – und dann kannst Du Dir rauspflücken, was Du brauchst.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1773750668428-AYXJLOWKYLZZOBHT7JAL/Groupshow%239%2C+Galerei+New%26Abstract+Berlin%2C+Anja+Weing%C3%A4rtner.jpg
+
+- id: salon-de-noel-2024
+  titel: Salon de Noël
+  von: 2024-12-13
+  bis: 2024-12-15
+  art: gruppe
+  ort: FOYOU Kunstraum, Marienburg
+  stadt: Berlin
+  text: Eine Auswahl zeitgenössischer Kunst zur Weihnachtszeit in den Kellergewölben der Marienburg.
+  pruefen:
+    - Siehe Salon de Noël 2025 – gab es beide Ausgaben?
+
+- id: baam-8
+  titel: BAAM #8 – Berlin Affordable Art Market
+  von: 2024-11-22
+  bis: 2024-11-24
+  art: messe
+  ort: Arena Berlin
+  stadt: Berlin
+  text: Über 2000 Kunstwerke von mehr als 200 lokalen Künstler*innen.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1742204941907-T5VFC8LV7V8T4320ENSR/BAAM+Berlin.jpg
+
+- id: kep-werkschau-2024
+  titel: 10 Jahre KunstEtagenPankow – Werkschau
+  von: 2024-11-23
+  art: offene-ateliers
+  ort: Atelierhaus Prenzlauer Promenade
+  adresse: Prenzlauer Promenade 149–152, 13189 Berlin
+  stadt: Berlin
+  text: Offene Ateliers mit Gästen und Sonderausstellung mit Arbeiten ehemaliger Mitglieder der KunstEtagenPankow e. V.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1742204816980-AYXPXNES8RV1D0RTNE3G/KEP+Werkschau+2024.JPG
+  pruefen:
+    - Auf der alten Seite war als Termin „12. Juli 2024, 01:30“ eingetragen, im Text steht 23.11. – hier ist der 23.11.2024 übernommen.
+
+- id: macroartdot-2024
+  titel: MacroArtDot – Berlin group exhibition N°1
+  von: 2024-11-21
+  bis: 2024-11-27
+  art: gruppe
+  ort: Im Waschhaus
+  adresse: Am Katzengraben 19, 12555 Berlin-Köpenick
+  stadt: Berlin
+  text: >-
+    Die erste Indoor-Ausstellung des MAD-Projekts zeigt erstmals Originalarbeiten –
+    von Fotografie, Illustration und Malerei bis Keramik und Streetart.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1742204745767-13Z8Z3PNS036RMDACOHL/post+square+MAD+exhibition.jpg
+
+- id: begegnungen-2024
+  titel: Begegnungen
+  von: 2024-11-05
+  bis: 2024-12-01
+  art: einzel
+  ort: Café Bohneville
+  adresse: Benkertstraße 23, 14467 Potsdam
+  stadt: Potsdam
+  text: Abstrakte Malerei und Collagen im Café Bohneville im Holländischen Viertel.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1742204485626-08CXOXT1E3GXMK3K24M5/Begegnungen%2C+Abstrakte+Malerei%2C+Anja+Weing%C3%A4rtner.png
+  pruefen:
+    - Enddatum? Alte Seite nennt 1.12., 28.12. und 31.12.2024.
+    - Einzelausstellung? (Wird nirgends ausdrücklich gesagt.)
+
+- id: freshlegs-2024
+  titel: FRESH LEGS BERLIN 2024
+  von: 2024-06-06
+  bis: 2024-07-20
+  art: gruppe
+  ort: Inselgalerie Berlin
+  stadt: Berlin
+  text: Internationale Ausstellung – 70 Künstler*innen, 29 Länder, 2 Galerien.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1742205757423-TKOUW9CUBL3PUOZ6S2K2/Fresh+Legs+2024.jpg
+  pruefen:
+    - Beginn 6.6. (Eröffnung) oder 7.6.2024?
+
+- id: brimborium-im-quadrat
+  titel: BRIMBORIUM IM QUADRAT
+  von: 2024-05-16
+  bis: 2024-05-19
+  art: duo
+  stadt: Berlin
+  mit: [Jörg Metzner]
+  text: >-
+    Fotografie trifft Malerei: Abstrakte Welten, verwirrte Linien und Farben, die sich
+    überschlagen, finden auf ganz unterschiedliche Weise zueinander.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1742205107475-EASVDHECON0D5PORV5JC/BRIMBORIUM+im+Quadrat+%282%29.jpg
+  pruefen:
+    - Ort fehlt – wo fand die Ausstellung statt?
+
+- id: artspring-2024
+  titel: ARTSPRING 2024 – Offene Ateliers
+  von: 2024-06-01
+  bis: 2024-06-02
+  art: offene-ateliers
+  ort: Atelierhaus Prenzlauer Promenade
+  adresse: Prenzlauer Promenade 149–152, 13189 Berlin
+  stadt: Berlin
+  mit: [Jörg Metzner]
+  text: Kunstfestival im Bezirk Berlin-Pankow – Fotografie, Collage und Malerei mit Jörg Metzner.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1742205430145-JEXPSPYEQ25ARDU1B9LR/X+wie+Nix+so+sch%C3%B6n+wie+Du%2C+13x13+cm%2C+Collage+auf+Papier%2C+A.+Weing%C3%A4rtner.jpg
+  pruefen:
+    - Zeitraum? Alte Seite nennt 3.5.–2.6. und 1.–2.6.2024.
+
+- id: cafe-kraft-2023
+  titel: Mit dem Herzen im Kopf und den Füßen in den Wolken
+  von: 2023-09-04
+  bis: 2024-01-30
+  art: einzel
+  ort: Café KRAFT
+  stadt: Berlin-Pankow
+  text: Abstrakte Malerei und Collagen.
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1742206048383-OMMB0KXDK3ALAJPZYZW0/Einzelausstellung%2C+Anja+Weing%C3%A4rtner%2C+Abstrakte+Malerei.jpg

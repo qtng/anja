@@ -1,0 +1,82 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  WERKE – Portfolio und Shop aus einer Liste
+#
+#  verkauf:  verfuegbar | reserviert | verkauft | nicht-verkaeuflich
+#  preis:    in Euro (leer lassen = „Preis auf Anfrage“)
+#  shop:     true = erscheint im Shop (kleinere Arbeiten)
+#  zahlungslink: später z. B. ein Stripe-Payment-Link; solange leer,
+#                gibt es einen Button „Anfragen“
+# ─────────────────────────────────────────────────────────────────────────────
+
+- id: anlauf
+  titel: Anlauf
+  serie: Herz im Kopf
+  technik: Mixed Media auf Leinwand
+  masse: 50 × 60 cm
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1528ab3a-bdd2-4006-849b-5f84fa241be7/Anlauf.jpg
+  verkauf: verfuegbar
+  shop: true
+
+- id: sprung
+  titel: Sprung
+  serie: Herz im Kopf
+  technik: Mixed Media auf Leinwand
+  masse: 50 × 60 cm
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/b3a4def9-f954-498d-a03f-4fce9786dff6/Sprung%2C+50x60+cm%2C+A.+Weing%C3%A4rtner%2C+Abstrakte+Malerei.jpg
+  verkauf: verfuegbar
+  shop: true
+
+- id: mittendrin
+  titel: Mittendrin
+  serie: Herz im Kopf
+  technik: Mixed Media auf Leinwand
+  masse: 50 × 60 cm
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/8065e4c9-65ea-44c6-bd2a-9d826de6df32/Mittendrin%2C+50x60+cm%2C+A.+Weing%C3%A4rtner%2C+Abstrakte+Malerei.jpg
+  verkauf: verfuegbar
+  shop: true
+
+- id: herz-im-kopf-torte-01
+  titel: Herz im Kopf und mit den Füßen in der Torte 01
+  serie: Herz im Kopf
+  technik: Mixed Media auf Leinwand
+  masse: 50 × 60 cm
+  jahr: 2022
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/8f66747f-2bbe-417b-9971-bac444dc5652/Herz+im+Kopf+und+mit+den+F%C3%BC%C3%9Fen+in+der+Torte_01%2C+50x60+cm%2C+Mixed+Media+auf+Leinwand%2C+2022.jpg
+  verkauf: verfuegbar
+
+- id: x-wie-nix
+  titel: X wie Nix so schön wie Du
+  technik: Collage auf Papier
+  masse: 13 × 13 cm
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1742205430145-JEXPSPYEQ25ARDU1B9LR/X+wie+Nix+so+sch%C3%B6n+wie+Du%2C+13x13+cm%2C+Collage+auf+Papier%2C+A.+Weing%C3%A4rtner.jpg
+  verkauf: verfuegbar
+  shop: true
+
+- id: stormy-flowers
+  titel: stormy flowers
+  technik: Acryl auf Leinwand
+  masse: 40 × 50 cm
+  jahr: 2022
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/1742202518325-Z7RWVM12PEF0ZTFN78NJ/stormy+flowers%2C+40x50cm%2C+Acryl+auf+Leinwand%2C+Anja+Weing%C3%A4rtner%2C+2022.jpg
+  verkauf: verfuegbar
+  shop: true
+
+- id: auspicious-cloud-01
+  titel: Auspicious cloud 01
+  serie: Auspicious clouds
+  masse: 60 × 80 cm
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/29b244a1-3179-4704-9b16-ac17724bcc34/Auspicious+cloud_01%2C+60x80+cm%2C+A.+Weing%C3%A4rtner.jpg
+  verkauf: verfuegbar
+
+- id: auspicious-clouds-02
+  titel: Auspicious clouds 02
+  serie: Auspicious clouds
+  masse: 80 × 80 cm
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/29fc023f-4546-449c-8e43-ff3935fa721d/Auspicious+clouds_02%2C80x80+cm%2C+A.+Weing%C3%A4rtner.jpg
+  verkauf: verfuegbar
+
+- id: auspicious-clouds-03
+  titel: Auspicious clouds 03
+  serie: Auspicious clouds
+  bild: https://images.squarespace-cdn.com/content/v1/678fcc17f8fc1f46e4a58dcb/8af7f3b9-b190-4ce7-81a8-172f9acbfebd/Ausp.+clouds_03%2C+Abstrakte+malerei+A.+Weing%C3%A4rtner.jpg
+  verkauf: verfuegbar

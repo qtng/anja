@@ -1,0 +1,22 @@
+---
+// Interne Seite: offene Fragen aus den Daten. Wird nirgends verlinkt.
+import { getCollection } from 'astro:content';
+import Basis from '../layouts/Basis.astro';
+import { zeitraum, nachDatumAbsteigend } from '../lib/util';
+const offen = (await getCollection('ausstellungen')).sort(nachDatumAbsteigend).filter((a) => a.data.pruefen?.length);
+---
+<Basis titel="Zu prüfen">
+  <section class="wrap">
+    <h1>Zu prüfen</h1>
+    <p class="prosa">Diese Fragen sind beim Übertragen der Ausstellungen von der alten Seite aufgefallen. Sie stehen im Feld <code>pruefen</code> in <code>src/data/ausstellungen.yaml</code> und werden öffentlich nicht angezeigt. Ist eine Frage geklärt, Daten korrigieren und den Eintrag löschen.</p>
+    <ol>
+      {offen.map((a) => (
+        <li>
+          <strong>{a.data.titel}</strong> <span class="klein">({zeitraum(a.data.von, a.data.bis)})</span>
+          <ul>{a.data.pruefen!.map((p) => <li>{p}</li>)}</ul>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Basis>
+<style>ol > li { margin-bottom: 1rem; }</style>
