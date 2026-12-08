@@ -3,10 +3,6 @@ name: Website bauen und veröffentlichen
 on:
   push:
     branches: [main]
-  # Täglicher Neubau, damit vergangene Termine automatisch von
-  # „Demnächst“ nach „Vergangen“ wandern (04:17 UTC).
-  schedule:
-    - cron: '17 4 * * *'
   workflow_dispatch:
 
 permissions:
